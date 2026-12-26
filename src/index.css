@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-titre: 'Montserrat Variable', system-ui, sans-serif;
+
+  --color-oled: #050608;
+  --color-nuit: #0f1e3b;
+  --color-nuit-clair: #16294d;
+  --color-encre: #0b0d12;
+  --color-texte: #3b4458;
+  --color-discret: #5a6477;
+  --color-brume: #f3f5f9;
+  --color-trait: #dce1ea;
+  --color-bleu: #1a5fd0;
+  --color-bleu-vif: #1f6feb;
+  --color-ciel: #6ea4ff;
+  --color-rouge: #e2231a;
+  --color-rouge-fonce: #c01a12;
+  /* Teintes du drapeau, charte de l'État (cahier des charges). */
+  --color-drapeau-bleu: #000091;
+  --color-drapeau-rouge: #e1000f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-white font-sans text-encre antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titre text-balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ciel);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility conteneur {
+  @apply mx-auto w-full max-w-[1200px];
+}
+@utility surtitre {
+  @apply text-sm font-bold tracking-[0.12em] uppercase;
+}
+@utility champ {
+  @apply w-full rounded-lg border border-[#8a94a8] bg-white px-3 py-3 text-base font-normal text-encre aria-invalid:border-rouge;
+}
