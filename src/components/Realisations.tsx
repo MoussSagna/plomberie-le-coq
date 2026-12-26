@@ -1,4 +1,4 @@
-import { AFFICHER_PROVISOIRE } from '../config/entreprise'
+import { AFFICHER_PROVISOIRE } from '../config/affichage'
 import { REALISATIONS, type Realisation } from '../data/realisations'
 import { Provisoire } from './Provisoire'
 import { Reveal } from './Reveal'

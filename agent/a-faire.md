@@ -12,9 +12,9 @@
 
 ## Décisions
 
-- [ ] Service qui reçoit les formulaires et les transmet par e-mail
+- [x] Envoi des formulaires : Resend
 - [x] Hébergement : Vercel, <https://plomberie-le-coq.vercel.app>
-- [ ] Nom de domaine
+- [ ] Nom de domaine. Ensuite : le vérifier dans Resend et définir `RESEND_EXPEDITEUR`
 - [ ] « Urgence 7J/7 » figure sur la carte de visite. Le site suit le cahier des charges et ne le
       reprend pas, sauf avis contraire.
 - [ ] Mention « pas de carrelage, placo, peinture ni maçonnerie » : gardée, à confirmer
@@ -22,5 +22,6 @@
 ## Plus tard
 
 - [ ] SMS automatique après un appel manqué et messagerie vocale, à voir avec l'opérateur
+- [ ] Limite de fréquence sur `/api/demande` dans le pare-feu Vercel, si des robots insistent
 - [ ] Réseaux sociaux
 - [ ] FAQ

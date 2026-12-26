@@ -32,11 +32,6 @@ export const LEGAL: InformationsLegales = {
 /** Lien « laisser un avis » de la fiche Google Business Profile. */
 export const LIEN_AVIS_GOOGLE: string | null = null
 
-export const AFFICHER_PROVISOIRE =
-  import.meta.env.DEV && import.meta.env.MODE !== 'test'
-    ? true
-    : import.meta.env.VITE_AFFICHER_PROVISOIRE === 'true'
-
 export const LIEN_TEL = `tel:${ENTREPRISE.telephoneInternational}`
 export const LIEN_EMAIL = `mailto:${ENTREPRISE.email}`
 export const LIEN_WHATSAPP = `https://wa.me/${ENTREPRISE.telephoneInternational.slice(1)}`

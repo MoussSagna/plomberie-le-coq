@@ -5,7 +5,7 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "types": ["vite/client", "@testing-library/jest-dom"],
+    "types": ["vite/client", "node", "@testing-library/jest-dom"],
     "jsx": "react-jsx",
     "strict": true,
     "noUnusedLocals": true,
@@ -14,5 +14,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src"]
+  "include": ["src", "tests"]
 }

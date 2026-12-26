@@ -21,11 +21,11 @@ Pages séparées : `/mentions-legales/` et `/confidentialite/`.
 
 | Formulaire | Champs obligatoires | Champs facultatifs |
 | --- | --- | --- |
-| Devis | nom, téléphone, e-mail, commune, prestation, description | 5 photos, 8 Mo chacune |
+| Devis | nom, téléphone, e-mail, commune, prestation, description | 5 photos, 20 Mo chacune |
 | Rappel | nom, téléphone, motif | aucun |
 
 - Le site n'annonce « envoyée » que si le serveur a accepté la demande.
-- Si l'envoi échoue ou n'est pas configuré, le visiteur garde sa saisie et peut envoyer le message,
+- Si l'envoi échoue, le visiteur garde sa saisie et peut envoyer le message,
   déjà rédigé, par WhatsApp ou par e-mail.
 
 ## Photos de chantier

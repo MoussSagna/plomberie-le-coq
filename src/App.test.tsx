@@ -4,10 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { App } from './App'
 import { Realisations } from './components/Realisations'
 
-afterEach(() => {
-  vi.unstubAllEnvs()
-  vi.restoreAllMocks()
-})
+afterEach(() => vi.restoreAllMocks())
 
 async function remplirDevis() {
   await userEvent.type(screen.getByLabelText('Nom et prénom'), 'Camille Test')
@@ -73,7 +70,10 @@ it('signale les erreurs et place le curseur sur la première', async () => {
   expect(screen.getByLabelText('Nom et prénom')).toHaveAccessibleDescription('Indiquez votre nom.')
 })
 
-it('propose WhatsApp et l’e-mail quand l’envoi en ligne n’est pas configuré', async () => {
+it('propose WhatsApp et l’e-mail quand l’envoi échoue', async () => {
+  vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+    Response.json({ envoye: false }, { status: 503 }),
+  )
   render(<App page="accueil" />)
   await remplirDevis()
   await userEvent.click(screen.getByRole('button', { name: 'Envoyer ma demande' }))
@@ -84,8 +84,7 @@ it('propose WhatsApp et l’e-mail quand l’envoi en ligne n’est pas configur
 })
 
 it('envoie la demande avec les photos', async () => {
-  vi.stubEnv('VITE_FORM_ENDPOINT', 'https://exemple.fr/demandes')
-  const appel = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 200 }))
+  const appel = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ envoye: true }))
   render(<App page="accueil" />)
   await remplirDevis()
   await userEvent.upload(
@@ -95,7 +94,7 @@ it('envoie la demande avec les photos', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Envoyer ma demande' }))
   expect(await screen.findByText('Votre demande est envoyée')).toBeInTheDocument()
   const donnees = appel.mock.calls[0][1]!.body as FormData
-  expect(donnees.get('objet')).toBe('Demande de devis')
+  expect(donnees.get('type')).toBe('devis')
   expect(donnees.get('photos')).toHaveProperty('name', 'fuite.jpg')
   expect(donnees.has('site_web')).toBe(false)
 })

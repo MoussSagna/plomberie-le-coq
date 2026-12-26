@@ -14,6 +14,12 @@ export function Confidentialite() {
         {ENTREPRISE.nom} utilise ces informations uniquement pour répondre à votre demande, établir
         un devis et organiser l'intervention. Elles ne sont pas vendues.
       </p>
+      <h2>Transmission</h2>
+      <p>
+        Votre demande est traitée par Vercel (hébergement du site) et Resend (envoi de l'e-mail),
+        puis reçue dans la messagerie Gmail de l'entreprise. Ces prestataires sont américains et
+        vos données peuvent être traitées aux États-Unis.
+      </p>
       <h2>Durée de conservation</h2>
       <p>
         <ACompleter valeur={LEGAL.conservationDonnees} />

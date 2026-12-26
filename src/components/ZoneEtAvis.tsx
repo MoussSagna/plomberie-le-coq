@@ -1,4 +1,5 @@
-import { AFFICHER_PROVISOIRE, LIEN_AVIS_GOOGLE } from '../config/entreprise'
+import { AFFICHER_PROVISOIRE } from '../config/affichage'
+import { LIEN_AVIS_GOOGLE } from '../config/entreprise'
 import { AVIS } from '../data/avis'
 import { CarteIdf } from './CarteIdf'
 import { Provisoire } from './Provisoire'

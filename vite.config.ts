@@ -15,6 +15,6 @@ export default defineConfig(({ isSsrBuild }) => ({
   test: {
     environment: 'jsdom',
     setupFiles: './src/test-setup.ts',
-    env: { VITE_FORM_ENDPOINT: '', VITE_AFFICHER_PROVISOIRE: 'false' },
+    env: { VITE_AFFICHER_PROVISOIRE: 'false' },
   },
 }))

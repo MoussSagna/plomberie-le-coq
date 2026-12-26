@@ -1,16 +1,16 @@
 import { useId, useRef, useState, type ReactNode, type SubmitEvent } from 'react'
 import { ENTREPRISE, LIEN_TEL } from '../config/entreprise'
 import { PRESTATIONS } from '../data/prestations'
+import { envoyerDemande, liensMessage } from '../lib/demande'
+import { reduirePhotos } from '../lib/photos'
 import {
-  envoyerDemande,
-  liensMessage,
+  TAILLE_MAX_ENVOI,
   verifierDevis,
   verifierPhotos,
   verifierRappel,
   type Champs,
   type Erreurs,
-  type Resultat,
-} from '../lib/demande'
+} from '../lib/validation'
 import { IconePhoto } from './Icones'
 
 export type TypeDemande = 'devis' | 'rappel'
@@ -67,7 +67,7 @@ export function Formulaire({ type }: { type: TypeDemande }) {
   const [erreurs, setErreurs] = useState<Erreurs>({})
   const [photos, setPhotos] = useState<File[]>([])
   const [envoiEnCours, setEnvoiEnCours] = useState(false)
-  const [resultat, setResultat] = useState<Resultat>()
+  const [resultat, setResultat] = useState<'envoye' | 'erreur'>()
   const [champs, setChamps] = useState<Champs>({})
   const formulaire = useRef<HTMLFormElement>(null)
   const { objet, bouton } = TEXTES[type]
@@ -92,12 +92,18 @@ export function Formulaire({ type }: { type: TypeDemande }) {
     }
     if (piege) return
 
-    donnees.set('objet', objet)
-    donnees.delete('photos')
-    photos.forEach((photo) => donnees.append('photos', photo))
     setChamps(valeurs)
     setEnvoiEnCours(true)
-    setResultat(await envoyerDemande(donnees))
+    const reduites = await reduirePhotos(photos)
+    if (reduites.reduce((total, photo) => total + photo.size, 0) > TAILLE_MAX_ENVOI) {
+      setErreurs({ photos: 'Ces photos sont trop lourdes ensemble. Retirez-en une ou deux.' })
+      setEnvoiEnCours(false)
+      return
+    }
+    donnees.set('type', type)
+    donnees.delete('photos')
+    reduites.forEach((photo) => donnees.append('photos', photo))
+    setResultat((await envoyerDemande(donnees)) ? 'envoye' : 'erreur')
     setEnvoiEnCours(false)
   }
 
@@ -204,14 +210,13 @@ export function Formulaire({ type }: { type: TypeDemande }) {
         {envoiEnCours ? 'Envoi en cours…' : bouton}
       </button>
 
-      {resultat && (
+      {resultat === 'erreur' && (
         <div
           role="alert"
           className="flex flex-col gap-3 rounded-xl border border-bleu bg-[#eef4ff] p-5 sm:col-span-2"
         >
           <p>
-            <strong>Votre demande n'est pas encore partie.</strong>{' '}
-            {resultat === 'erreur' ? "L'envoi n'a pas fonctionné. " : ''}
+            <strong>Votre demande n'est pas encore partie.</strong> L'envoi n'a pas fonctionné.
             Envoyez-la en un geste par WhatsApp ou par e-mail : le message est déjà rédigé.
             {photos.length > 0 && ' Pensez à y joindre vos photos.'}
           </p>

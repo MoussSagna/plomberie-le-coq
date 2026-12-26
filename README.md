@@ -28,13 +28,13 @@ Les réalisations et les avis restent masqués sur le site publié tant que leur
 ## Avant la mise en ligne
 
 - Compléter les valeurs `null` de `src/config/entreprise.ts` (elles s'affichent « à compléter »).
-- Renseigner les variables de `.env.example`, surtout `VITE_FORM_ENDPOINT`. Sans elle, le formulaire
-  propose d'envoyer la demande par WhatsApp ou par e-mail. Ce service traite des données
-  personnelles : l'ajouter à la page Confidentialité.
-- Le champ piège du formulaire ne suffit pas contre tous les robots : prévoir aussi un filtre et une
-  limite de taille côté serveur.
+- Définir `RESEND_API_KEY` dans Vercel (voir `.env.example`), puis redéployer. Sans elle, le
+  formulaire propose d'envoyer la demande par WhatsApp ou par e-mail.
 
 ## Fonctionnement
+
+Les formulaires sont envoyés à `api/demande.ts`, une fonction Vercel qui les transmet par e-mail avec
+Resend. `npm run dev` ne lance pas cette fonction : le formulaire y affiche la solution de secours.
 
 `npm run build` construit trois pages HTML, puis `scripts/prerender.mjs` y écrit leur contenu pour que
 Google lise le texte sans exécuter le JavaScript.
