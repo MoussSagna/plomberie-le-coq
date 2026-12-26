@@ -63,6 +63,11 @@ function lireChamps(donnees: FormData): Champs {
   )
 }
 
+/** Le formulaire disparaît après l'envoi : sur téléphone, la confirmation serait hors de vue. */
+function ramenerALEcran(element: HTMLElement | null) {
+  element?.scrollIntoView?.({ block: 'center' })
+}
+
 export function Formulaire({ type }: { type: TypeDemande }) {
   const [erreurs, setErreurs] = useState<Erreurs>({})
   const [photos, setPhotos] = useState<File[]>([])
@@ -109,7 +114,7 @@ export function Formulaire({ type }: { type: TypeDemande }) {
 
   if (resultat === 'envoye') {
     return (
-      <div role="status" className="flex flex-col gap-3 py-8 text-center">
+      <div role="status" ref={ramenerALEcran} className="flex flex-col gap-3 py-8 text-center">
         <p className="font-titre text-2xl font-extrabold">Votre demande est envoyée</p>
         <p className="text-texte">
           Merci. {ENTREPRISE.nom} vous recontactera dès que possible, selon ses disponibilités.
