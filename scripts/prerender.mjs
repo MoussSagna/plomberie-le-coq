@@ -4,7 +4,11 @@ import { readFile, rm, writeFile } from 'node:fs/promises'
 import { loadEnv } from 'vite'
 import { donneesStructurees, rendre } from '../dist-ssr/entry-server.js'
 
-const siteUrl = loadEnv('production', process.cwd(), '').SITE_URL?.replace(/\/$/, '')
+const env = loadEnv('production', process.cwd(), '')
+// Sur Vercel, l'adresse de production est connue pendant la construction.
+const adresseVercel =
+  env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`
+const siteUrl = (env.SITE_URL || adresseVercel)?.replace(/\/$/, '')
 const pages = [
   { page: 'accueil', chemin: '/' },
   { page: 'mentions', chemin: '/mentions-legales/' },

@@ -13,7 +13,8 @@
 ## Décisions
 
 - [ ] Service qui reçoit les formulaires et les transmet par e-mail
-- [ ] Hébergement et nom de domaine
+- [x] Hébergement : Vercel, <https://plomberie-le-coq.vercel.app>
+- [ ] Nom de domaine
 - [ ] « Urgence 7J/7 » figure sur la carte de visite. Le site suit le cahier des charges et ne le
       reprend pas, sauf avis contraire.
 - [ ] Mention « pas de carrelage, placo, peinture ni maçonnerie » : gardée, à confirmer

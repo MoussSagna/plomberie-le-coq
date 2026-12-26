@@ -23,7 +23,7 @@ interface InformationsLegales {
 export const LEGAL: InformationsLegales = {
   exploitant: null,
   adresseAdministrative: null,
-  hebergeur: null,
+  hebergeur: 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis, vercel.com',
   assuranceDecennale: null,
   mediateur: null,
   conservationDonnees: null,

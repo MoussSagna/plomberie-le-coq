@@ -110,5 +110,5 @@ it('passe au formulaire de rappel', async () => {
 
 it('signale les informations légales manquantes', () => {
   render(<App page="mentions" />)
-  expect(screen.getAllByText('à compléter')).toHaveLength(5)
+  expect(screen.getAllByText('à compléter')).toHaveLength(4)
 })
